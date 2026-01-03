@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "qdrant": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-qdrant"
+      ],
+      "env": {
+        "QDRANT_URL": "https://ca7dceeb-04db-4300-9a9f-1e4bf0e08c35.europe-west3-0.gcp.cloud.qdrant.io",
+        "QDRANT_API_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2Nlc3MiOiJtIn0.BLXTZ_38TQWIdy4azjICzTUeWjJv-HbwWvIN9Jzk1X8",
+        "COLLECTION_NAME": "my-souce-code",
+        "EMBEDDING_MODEL": ""
+      }
+    }
+  }
+}

@@ -4,9 +4,7 @@ from pathlib import Path
 from docling.datamodel.base_models import InputFormat
 
 def main():
-
-    #source = "https://arxiv.org/pdf/2408.09869" #"./files/БО 9 мес 2025 + пояснения.pdf"  # file path or URL
-    source = "./files/Отчетность+пояснения_9м_2025.pdf"  # file path or URL
+    pdf_dir = Path("./files")
     pipeline_options = PdfPipelineOptions()
     pipeline_options.do_ocr = True
     pipeline_options.ocr_options = EasyOcrOptions(lang=["ru"])
@@ -15,15 +13,13 @@ def main():
            InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)
         }
     )
-    doc = converter.convert(source).document
 
-    #print(doc.export_to_markdown())  # output: "### Docling Technical Report[...]"
-    res = doc.export_to_markdown()  # output: "### Docling Technical Report[...]"
-
-    # Derive output filename from source variable with .md extension
-    output_file = Path(source).stem + ".md"
-    with open(output_file, "w", encoding="utf-8") as f:
-        f.write(res)
+    for pdf_path in pdf_dir.glob("*.pdf"):
+        doc = converter.convert(str(pdf_path)).document
+        res = doc.export_to_markdown()
+        output_file = pdf_path.stem + ".md"
+        with open(output_file, "w", encoding="utf-8") as f:
+            f.write(res)
 
 if __name__ == "__main__":
     main()
