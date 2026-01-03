@@ -1,0 +1,10 @@
+[project]
+name = "pdf-convert"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "docling[easyocr]>=2.66.0",
+    "huggingface-hub[hf-xet]>=0.36.0",
+]
