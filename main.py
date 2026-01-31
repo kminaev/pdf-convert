@@ -8,8 +8,10 @@ def main():
     pdf_dir = Path("./files")
     pipeline_options = PdfPipelineOptions()
     pipeline_options.do_ocr = True
-    pipeline_options.ocr_options = EasyOcrOptions(lang=["ru"], use_gpu=True)
-    #pipeline_options.accelerator_options = AcceleratorOptions(use_gpu=True)
+    pipeline_options.ocr_options = EasyOcrOptions(lang=["ru"])
+    pipeline_options.accelerator_options = AcceleratorOptions(
+        device=AcceleratorDevice.CUDA if True else AcceleratorDevice.CPU
+    )
     converter = DocumentConverter(
         format_options={
            InputFormat.PDF: PdfFormatOption(pipeline_options=pipeline_options)
