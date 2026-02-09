@@ -1,7 +1,8 @@
 import argparse
+import fitz  # PyMuPDF
+from pathlib import Path
 from docling.document_converter import DocumentConverter, PdfFormatOption
 from docling.datamodel.pipeline_options import PdfPipelineOptions, EasyOcrOptions
-from pathlib import Path
 from docling.datamodel.base_models import InputFormat
 from docling.datamodel.accelerator_options import AcceleratorOptions, AcceleratorDevice
 
@@ -30,12 +31,32 @@ def convert_pdfs(pdf_dir: Path):
 
 
 def extract_images(pdf_dir: Path):
-    """Extract images from all PDF files in the specified directory."""
-    # TODO: Implement image extraction functionality
-    print(f"Extracting images from PDFs in {pdf_dir}")
+    """Extract embedded images from all PDF files in the specified directory."""
+    results_dir = Path("./results")
+    results_dir.mkdir(exist_ok=True)
+    
     for pdf_path in pdf_dir.glob("*.pdf"):
-        print(f"  Processing: {pdf_path.name}")
-    print("Image extraction not yet implemented.")
+        doc = fitz.open(str(pdf_path))
+        image_count = 0
+        
+        for page_num in range(len(doc)):
+            page = doc[page_num]
+            images = page.get_images(full=True)
+            
+            for img_index, img in enumerate(images):
+                xref = img[0]
+                img_data = doc.extract_image(xref)
+                
+                if img_data:
+                    image_count += 1
+                    output_name = f"{pdf_path.stem}_{image_count}.{img_data['ext']}"
+                    output_path = results_dir / output_name
+                    
+                    with open(output_path, "wb") as f:
+                        f.write(img_data["image"])
+        
+        doc.close()
+        print(f"  Extracted {image_count} images from {pdf_path.name}")
 
 
 def main():
